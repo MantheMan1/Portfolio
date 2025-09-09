@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Emmanuel Kertesz Maor | Film & Commercial Photography</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Portfolio of film and commercial photography by Emmanuel Kertesz Maor."
+        />
+        <link
+            href="https://fonts.googleapis.com/css?family=Montserrat:400,700|EB+Garamond:400,700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --bg-color: #f6f4f2;
+                --text-color: #232323;
+                --accent: #b1a296;
+                --overlay: rgba(245, 242, 237, 0.54);
+            }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: "Montserrat", Arial, sans-serif;
+                background: var(--bg-color);
+                color: var(--text-color);
+                min-height: 100vh;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+            header {
+                position: relative;
+                background: url("back.JPG") no-repeat center/cover;
+                min-height: 65vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                color: var(--text-color);
+            }
+            header::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background-color: var(--overlay);
+                z-index: 1;
+            }
+
+            .header-content {
+                position: relative;
+                z-index: 2;
+                padding: 4rem 2rem 2rem 2rem;
+                text-align: center;
+            }
+            h1 {
+                margin: 0 0 0.2em;
+                font-family: "EB Garamond", serif;
+                font-size: 3rem;
+                letter-spacing: 2px;
+            }
+            h2 {
+                font-weight: 400;
+                font-size: 1.4rem;
+                letter-spacing: 1px;
+                margin-bottom: 2rem;
+            }
+            nav {
+                display: flex;
+                justify-content: center;
+                gap: 2rem;
+                font-weight: 600;
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+            nav a {
+                color: var(--text-color);
+                text-decoration: none;
+                border-bottom: 2px solid transparent;
+                padding-bottom: 4px;
+                transition:
+                    color 0.25s,
+                    border-color 0.25s;
+            }
+            nav a:hover,
+            nav a:focus {
+                color: var(--accent);
+                border-color: var(--accent);
+                outline: none;
+            }
+            main {
+                max-width: 1100px;
+                margin: 3rem auto 6rem;
+                padding: 0 1.5rem;
+            }
+            section {
+                margin-bottom: 4rem;
+            }
+            .commercial h3 {
+                font-size: 2.8rem; /* Increased from 2rem */
+                font-weight: 800; /* Make it bolder */
+                color: #a66b2a; /* Slightly stronger accent */
+                text-align: center;
+                margin-bottom: 1.5rem;
+                letter-spacing: 1.5px;
+                font-family: "EB Garamond", serif;
+            }
+
+            .gallery {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+            .gallery img {
+                width: 100%;
+                height: auto;
+                border-radius: 11px;
+                filter: grayscale(55%);
+                box-shadow: 0 7px 16px rgba(50, 40, 30, 0.09);
+                cursor: pointer;
+                transition:
+                    filter 0.4s ease,
+                    box-shadow 0.4s ease;
+                background: #ececec;
+                display: block;
+                user-select: none;
+            }
+            .gallery img:hover,
+            .gallery img:focus {
+                filter: none;
+                box-shadow: 0 6px 24px rgba(62, 50, 38, 0.16);
+                outline: none;
+                transform: scale(1.02);
+                transition:
+                    filter 0.4s ease,
+                    box-shadow 0.4s ease,
+                    transform 0.3s ease;
+            }
+            /* Lightbox Styles */
+            #lightbox-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.9);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+                cursor: zoom-out;
+                padding: 1rem;
+            }
+            #lightbox-overlay.open {
+                display: flex;
+            }
+            #lightbox-img {
+                max-width: 90vw;
+                max-height: 90vh;
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8);
+                border-radius: 12px;
+                user-select: none;
+                cursor: zoom-out;
+                transition: transform 0.3s ease;
+            }
+            #lightbox-close {
+                position: fixed;
+                top: 20px;
+                right: 25px;
+                font-size: 2rem;
+                color: white;
+                background: transparent;
+                border: none;
+                cursor: pointer;
+                user-select: none;
+                z-index: 10000;
+                font-weight: 700;
+                padding: 0;
+                line-height: 1;
+                transition: color 0.25s ease;
+            }
+            #lightbox-close:hover,
+            #lightbox-close:focus {
+                color: var(--accent);
+                outline: none;
+            }
+            /* About/Contact styles */
+            .about,
+            .contact {
+                font-size: 1.12rem;
+                line-height: 1.7;
+                max-width: 720px;
+                margin-left: auto;
+                margin-right: auto;
+                text-align: center;
+            }
+            /* Responsive */
+            @media (max-width: 900px) {
+                .gallery {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+            @media (max-width: 600px) {
+                header {
+                    min-height: 40vh;
+                }
+                .header-content {
+                    padding: 2.5rem 1rem 1rem 1rem;
+                }
+                h1 {
+                    font-size: 2.2rem;
+                }
+                .gallery {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="header-content">
+                <h1>Emmanuel Kertesz Maor</h1>
+                <h2>Photographic portfolio</h2>
+                <nav>
+                    <a href="#commercial">Commercial</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Portfolio Section -->
+            <section id="portfolio" class="portfolio">
+                <h3>Film Photography</h3>
+                <div class="gallery">
+                    <!-- Update paths/extensions as needed -->
+                    <img src="art/a.JPG" alt="Artistic Photo 1" tabindex="0" />
+                    <img src="art/a2.JPG" alt="Artistic Photo 2" tabindex="0" />
+                    <img
+                        src="art/a3.jpeg"
+                        alt="Artistic Photo 3"
+                        tabindex="0"
+                    />
+                    <img src="art/a4.tif" alt="Artistic Photo 4" tabindex="0" />
+                    <img src="art/a5.tif" alt="Artistic Photo 5" tabindex="0" />
+                    <img
+                        src="art/a6.jpeg"
+                        alt="Artistic Photo 6"
+                        tabindex="0"
+                    />
+                    <img src="art/a7.JPG" alt="Artistic Photo 7" tabindex="0" />
+                    <img src="art/a8.JPG" alt="Artistic Photo 8" tabindex="0" />
+                    <img src="art/a9.JPG" alt="Artistic Photo 9" tabindex="0" />
+                    <img
+                        src="art/a10.JPG"
+                        alt="Artistic Photo 10"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a11.JPG"
+                        alt="Artistic Photo 11"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a12.JPG"
+                        alt="Artistic Photo 12"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a13.JPG"
+                        alt="Artistic Photo 13"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a14.JPG"
+                        alt="Artistic Photo 14"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a15.JPG"
+                        alt="Artistic Photo 15"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a16.JPG"
+                        alt="Artistic Photo 16"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a17.JPG"
+                        alt="Artistic Photo 17"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a18.JPG"
+                        alt="Artistic Photo 18"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a19.JPG"
+                        alt="Artistic Photo 19"
+                        tabindex="0"
+                    />
+                    <img
+                        src="art/a20.JPG"
+                        alt="Artistic Photo 20"
+                        tabindex="0"
+                    />
+                </div>
+            </section>
+            <br />
+            <!-- Commercial Section -->
+            <section id="commercial" class="commercial">
+                <h3>Commercial Work</h3>
+                <br />
+                <div class="gallery">
+                    <img
+                        src="commercial/p.jpeg"
+                        alt="Commercial Photo 1"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p2.jpeg"
+                        alt="Commercial Photo 2"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p3.JPG"
+                        alt="Commercial Photo 3"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p4.JPG"
+                        alt="Commercial Photo 4"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p5.JPG"
+                        alt="Commercial Photo 5"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p6.JPG"
+                        alt="Commercial Photo 6"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p7.JPG"
+                        alt="Commercial Photo 7"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p8.JPG"
+                        alt="Commercial Photo 8"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p9.JPG"
+                        alt="Commercial Photo 9"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p10.JPG"
+                        alt="Commercial Photo 10"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p11.JPG"
+                        alt="Commercial Photo 11"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p12.JPG"
+                        alt="Commercial Photo 12"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p13.JPG"
+                        alt="Commercial Photo 13"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p14.JPG"
+                        alt="Commercial Photo 14"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p15.JPG"
+                        alt="Commercial Photo 15"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p16.JPG"
+                        alt="Commercial Photo 16"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p17.JPG"
+                        alt="Commercial Photo 17"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p18.JPG"
+                        alt="Commercial Photo 18"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p19.JPG"
+                        alt="Commercial Photo 19"
+                        tabindex="0"
+                    />
+                    <img
+                        src="commercial/p20.JPG"
+                        alt="Commercial Photo 20"
+                        tabindex="0"
+                    />
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" class="about">
+                <h3>About</h3>
+                <p>
+                    I'm <strong>Emmanuel Kertesz Maor</strong>, a Creative
+                    focused on capturing atmospheres and emotion on mostly
+                    analog film and at live events. My approach: see the world,
+                    savor the tiny details, the colors, the textures... My main
+                    formats are 35mm, medium format, and digital for mainly
+                    commercial work (Film when possible).
+                </p>
+                <p>
+                    I shoot street, portraits, streetscapes, concerts, events,
+                    and natural light... so yeah basically everything. Based in
+                    Barcelona, open for collaborations.
+                </p>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="contact">
+                <h3>Contact</h3>
+                <p>
+                    Like what you see or want to work together?<br />
+                    <strong>Email:</strong>
+                    <a
+                        href="mailto:emmanuelkmtla@gmail.com"
+                        style="color: var(--accent); text-decoration: none"
+                        >emmanuelkmtla@gmail.com</a
+                    ><br />
+                    <strong>Instagram:</strong>
+                    <a
+                        href="https://instagram.com/emmanuel_kertesz_maor"
+                        target="_blank"
+                        style="color: var(--accent); text-decoration: none"
+                        >@emmanuel_kertesz_maor</a
+                    >
+                </p>
+            </section>
+        </main>
+
+        <!-- Lightbox overlay -->
+        <div
+            id="lightbox-overlay"
+            aria-hidden="true"
+            role="dialog"
+            aria-label="Expanded image view"
+        >
+            <button id="lightbox-close" aria-label="Close expanded image">
+                &times;
+            </button>
+            <img id="lightbox-img" alt="" />
+        </div>
+
+        <footer>
+            &copy; 2025 Emmanuel Kertesz Maor. All images &amp; content are
+            original.
+        </footer>
+
+        <script>
+            // Prevent browser from restoring scroll position on navigation or reload
+            if ("scrollRestoration" in history) {
+                history.scrollRestoration = "manual";
+            }
+
+            (function () {
+                const lightboxOverlay =
+                    document.getElementById("lightbox-overlay");
+                const lightboxImg = document.getElementById("lightbox-img");
+                const lightboxClose = document.getElementById("lightbox-close");
+                let lastFocusedElement = null;
+
+                // Open lightbox
+                function openLightbox(src, alt) {
+                    lastFocusedElement = document.activeElement;
+                    lightboxImg.src = src;
+                    lightboxImg.alt = alt || "";
+                    lightboxOverlay.classList.add("open");
+                    lightboxOverlay.setAttribute("aria-hidden", "false");
+                    lightboxClose.focus();
+                    document.body.style.overflow = "hidden"; // prevent scroll
+                }
+
+                // Close lightbox
+                function closeLightbox() {
+                    lightboxOverlay.classList.remove("open");
+                    lightboxOverlay.setAttribute("aria-hidden", "true");
+                    lightboxImg.src = "";
+                    lightboxImg.alt = "";
+                    document.body.style.overflow = "";
+                    if (lastFocusedElement) {
+                        lastFocusedElement.focus();
+                    }
+                }
+
+                // Click image to open
+                document.querySelectorAll(".gallery img").forEach((img) => {
+                    img.addEventListener("click", (e) => {
+                        openLightbox(e.target.src, e.target.alt);
+                    });
+                    img.addEventListener("keydown", (e) => {
+                        // open on Enter or Space key for accessibility
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            openLightbox(e.target.src, e.target.alt);
+                        }
+                    });
+                });
+
+                // Close on clicking close button
+                lightboxClose.addEventListener("click", closeLightbox);
+
+                // Close on clicking outside the image
+                lightboxOverlay.addEventListener("click", (e) => {
+                    if (
+                        e.target === lightboxOverlay ||
+                        e.target === lightboxImg
+                    ) {
+                        closeLightbox();
+                    }
+                });
+
+                // Close on pressing Escape
+                document.addEventListener("keydown", (e) => {
+                    if (
+                        e.key === "Escape" &&
+                        lightboxOverlay.classList.contains("open")
+                    ) {
+                        closeLightbox();
+                    }
+                });
+
+                // Scroll to top on DOM content loaded with a slight delay to override browser restore
+                window.addEventListener("DOMContentLoaded", function () {
+                    setTimeout(function () {
+                        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                        // Fallback scroll after short delay
+                        setTimeout(function () {
+                            window.scrollTo(0, 0);
+                        }, 100);
+                    }, 10);
+                });
+            })();
+        </script>
+    </body>
+</html>
